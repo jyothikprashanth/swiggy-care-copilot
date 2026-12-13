@@ -12,7 +12,7 @@ Interactive docs while it runs: `/docs` on the same host and port.
 
 ## Requests and responses
 
-### 1. `GET /health` -> HTTP 200 (3.3 ms)
+### 1. `GET /health` -> HTTP 200 (3.6 ms)
 
 Response:
 
@@ -24,7 +24,7 @@ Response:
 }
 ```
 
-### 2. `POST /predict-risk` -> HTTP 200 (129.9 ms)
+### 2. `POST /predict-risk` -> HTTP 200 (873.0 ms)
 
 Request:
 
@@ -67,7 +67,7 @@ Response:
 }
 ```
 
-### 3. `POST /predict-risk` -> HTTP 200 (15.4 ms)
+### 3. `POST /predict-risk` -> HTTP 200 (54.7 ms)
 
 Request:
 
@@ -110,7 +110,7 @@ Response:
 }
 ```
 
-### 4. `POST /predict-risk` -> HTTP 422 (1.1 ms) - invalid request, rejected
+### 4. `POST /predict-risk` -> HTTP 422 (4.8 ms) - invalid request, rejected
 
 Request:
 
@@ -173,7 +173,7 @@ Response:
 }
 ```
 
-### 5. `POST /triage` -> HTTP 200 (11.4 ms)
+### 5. `POST /triage` -> HTTP 200 (35.1 ms)
 
 Request:
 
@@ -192,7 +192,7 @@ Response:
 }
 ```
 
-### 6. `POST /triage` -> HTTP 200 (11.9 ms)
+### 6. `POST /triage` -> HTTP 200 (56.4 ms)
 
 Request:
 
@@ -211,7 +211,7 @@ Response:
 }
 ```
 
-### 7. `POST /triage` -> HTTP 422 (1.0 ms) - invalid request, rejected
+### 7. `POST /triage` -> HTTP 422 (5.3 ms) - invalid request, rejected
 
 Request:
 
@@ -242,7 +242,7 @@ Response:
 }
 ```
 
-### 8. `POST /ask` -> HTTP 200 (17.2 ms)
+### 8. `POST /ask` -> HTTP 200 (44.9 ms)
 
 Request:
 
@@ -283,7 +283,7 @@ Response:
 }
 ```
 
-### 9. `POST /ask` -> HTTP 200 (34.0 ms)
+### 9. `POST /ask` -> HTTP 200 (79.1 ms)
 
 Request:
 
@@ -355,7 +355,7 @@ Response:
 }
 ```
 
-### 10. `POST /ask` -> HTTP 200 (36.3 ms)
+### 10. `POST /ask` -> HTTP 200 (104.3 ms)
 
 Request:
 
@@ -439,7 +439,7 @@ Response:
 }
 ```
 
-### 11. `POST /ask` -> HTTP 422 (1.2 ms) - invalid request, rejected
+### 11. `POST /ask` -> HTTP 422 (2.7 ms) - invalid request, rejected
 
 Request:
 
@@ -473,10 +473,10 @@ Response:
 
 | mode | calls | total time (s) | time per order (ms) |
 |---|---|---|---|
-| real-time `predict_one` | 100 | 1.210 | 12.097 |
-| batch `predict_batch` | 1 call over 4000 orders | 0.040 | 0.0100 |
+| real-time `predict_one` | 100 | 3.165 | 31.652 |
+| batch `predict_batch` | 1 call over 4000 orders | 0.226 | 0.0564 |
 
-Batch is about **1210 times faster per order**. The batch run flagged 531 of 4000 orders at `RISK_THRESHOLD = 0.2` and wrote `data/processed/predictions_batch.csv`.
+Batch is about **561 times faster per order**. The batch run flagged 531 of 4000 orders at `RISK_THRESHOLD = 0.2` and wrote `data/processed/predictions_batch.csv`.
 
 Agreement check on the first 20 orders: largest |predict_one - predict_batch| = 0.00e+00 in memory (limit 1e-9) and 1.39e-08 after re-reading the CSV (limit 1e-6).
 
