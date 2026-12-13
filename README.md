@@ -22,7 +22,7 @@ used; the "LLM" is the deterministic `mock_llm` in `src/llm.py`, and the API run
 
 ## Setup
 
-Python 3.10 to 3.13 on a normal laptop CPU (developed and run with Python 3.13).
+Python 3.11 or 3.12 is recommended (the pinned PyTorch 2.5.1 has no Windows build for Python 3.13); Python 3.10 also works. Create the virtual environment with that version, for example `py -3.11 -m venv .venv` on Windows.
 
 ```bash
 python -m venv .venv
@@ -124,6 +124,8 @@ Test output of step 12 on the committed state:
 | PyTorch (CPU) | 2.5.1 |
 | sentence-transformers | 3.3.1 |
 | FastAPI | 0.115.6 |
+
+Also tested on Windows 11 with Python 3.11: `pip install -r requirements.txt` and `python -m pytest -q` (13 passed).
 
 All other packages are pinned in `requirements.txt`. With these versions the generator output matches the brief's
 reference run exactly: 4,080 rows x 21 columns, 80 exact duplicates, 4,000 unique orders, 1,048 customers, 169 / 195
