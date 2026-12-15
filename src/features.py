@@ -55,23 +55,28 @@ def build_features(df):
         out["is_high_value_order"] = data["is_high_value_order"].astype(bool)
 
     # date-time features
+    # month, day of week (Monday = 0) and a weekend flag taken from order_date, so the model can see if timing affects refunds
     out["order_month"] = data["order_date"].dt.month
     out["order_dayofweek"] = data["order_date"].dt.dayofweek  # Monday = 0
     out["is_weekend"] = (out["order_dayofweek"] >= 5).astype(int)
 
     # derived features
+    # delay_min = minutes late (negative = early), delay_ratio = delay compared with the promised time, value_per_item = spend per item; lateness drives refunds
     out["delay_min"] = data["actual_delivery_min"] - data["promised_eta_min"]
     out["delay_ratio"] = out["delay_min"] / data["promised_eta_min"]
     out["value_per_item"] = data["order_value_inr"] / data["items_count"]
 
     # binned feature (manual edges; every row must land in a band)
+    # group distance into 5 bands (0-2, 2-4, 4-6, 6-9, 9+ km); the last edge is 15 so every order (0.4 to 14 km) gets a band
     out["distance_band"] = pd.cut(data["delivery_distance_km"], bins=DISTANCE_BINS,
                                   labels=DISTANCE_LABELS, include_lowest=True).astype(str)
 
     # ordinal encoding
+    # Basic = 0, Silver = 1, Gold = 2 keeps the real ranking; alphabetical codes would wrongly put Gold below Silver
     out["membership_level_code"] = data["membership_level"].map(MEMBERSHIP_MAP).astype(int)
 
     # one-hot encoding with fixed levels
+    # tier, cuisine, payment mode and weather have no natural order, so each value gets its own 0/1 column; fixed levels keep the same columns for a single new order
     for col in ONE_HOT_COLS:
         cat = pd.Categorical(data[col], categories=CATEGORY_LEVELS[col])
         dummies = pd.get_dummies(cat, prefix=col, dtype=int)
